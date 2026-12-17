@@ -1,0 +1,428 @@
+
+/* =========================
+   RESET ET CONFIGURATION
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap');
+
+:root {
+    --purple-100: hsl(254, 88%, 90%);
+    --purple-500: hsl(256, 67%, 59%);
+
+    --yellow-100: hsl(31, 66%, 93%);
+    --yellow-500: hsl(39, 100%, 71%);
+
+    --white: hsl(0, 0%, 100%);
+    --black: hsl(0, 0%, 7%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #f5f5f5;
+    color: var(--black);
+    min-height: 100vh;
+    padding: 50px 20px;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* =========================
+   GRILLE PRINCIPALE
+========================= */
+
+.bento-grid {
+    max-width: 1120px;
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    grid-template-areas:
+        "create hero hero publish"
+        "create platforms schedule publish"
+        "write platforms schedule publish"
+        "write audience grow grow";
+
+    gap: 25px;
+}
+
+
+/* =========================
+   CARTES GÉNÉRALES
+========================= */
+
+.card {
+    border-radius: 12px;
+    padding: 25px;
+    overflow: hidden;
+}
+
+.card h1,
+.card h2 {
+    font-weight: 500;
+    line-height: 1.05;
+}
+
+.card p {
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+
+/* =========================
+   CARTE 1 : CREATE
+========================= */
+
+.create {
+    grid-area: create;
+    background-color: var(--yellow-100);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 25px;
+}
+
+.create h2 {
+    font-size: 36px;
+}
+
+.create h2 span {
+    color: var(--purple-500);
+    font-style: italic;
+}
+
+.create img {
+    width: 100%;
+}
+
+
+/* =========================
+   CARTE 2 : HERO
+========================= */
+
+.hero {
+    grid-area: hero;
+    background-color: var(--purple-500);
+    color: var(--white);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    gap: 15px;
+}
+
+.hero h1 {
+    font-size: 55px;
+}
+
+.hero h1 span {
+    color: var(--yellow-500);
+}
+
+.hero img {
+    width: 190px;
+}
+
+.hero p {
+    color: var(--purple-100);
+}
+
+
+/* =========================
+   CARTE 3 : PLATFORMS
+========================= */
+
+.platforms {
+    grid-area: platforms;
+    background-color: var(--white);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+
+.platforms img {
+    width: 150%;
+    max-width: none;
+}
+
+.platforms h2 {
+    font-size: 28px;
+}
+
+
+/* =========================
+   CARTE 4 : SCHEDULE
+========================= */
+
+.schedule {
+    grid-area: schedule;
+    background-color: var(--yellow-500);
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.schedule h2 {
+    font-size: 28px;
+}
+
+.schedule img {
+    width: 100%;
+}
+
+
+/* =========================
+   CARTE 5 : PUBLISH
+========================= */
+
+.publish {
+    grid-area: publish;
+    background-color: var(--purple-100);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+
+.publish h2 {
+    font-size: 32px;
+}
+
+.publish img {
+    width: 190%;
+    max-width: none;
+}
+
+.publish p {
+    font-size: 17px;
+}
+
+
+/* =========================
+   CARTE 6 : GROW
+========================= */
+
+.grow {
+    grid-area: grow;
+    background-color: var(--purple-500);
+    color: var(--white);
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.grow img {
+    width: 50%;
+}
+
+.grow h2 {
+    font-size: 32px;
+}
+
+
+/* =========================
+   CARTE 7 : AUDIENCE
+========================= */
+
+.audience {
+    grid-area: audience;
+    background-color: var(--white);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+}
+
+.audience h2 {
+    font-size: 55px;
+}
+
+.audience img {
+    width: 100%;
+    margin-top: 15px;
+}
+
+
+/* =========================
+   CARTE 8 : WRITE
+========================= */
+
+.write {
+    grid-area: write;
+    background-color: var(--yellow-500);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 25px;
+}
+
+.write h2 {
+    font-size: 35px;
+}
+
+.write img {
+    width: 100%;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.attribution {
+    margin-top: 35px;
+    font-size: 12px;
+    text-align: center;
+}
+
+.attribution a {
+    color: var(--purple-500);
+}
+
+
+/* =========================
+   TABLETTE
+========================= */
+
+@media (max-width: 900px) {
+
+    .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+
+        grid-template-areas:
+            "hero hero"
+            "platforms schedule"
+            "publish publish"
+            "grow grow"
+            "audience audience"
+            "create write";
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .publish img {
+        width: 100%;
+    }
+
+    .grow img {
+        width: 40%;
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 30px 16px;
+    }
+
+    .bento-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        max-width: 375px;
+    }
+
+    .card {
+        padding: 25px;
+    }
+
+    .hero {
+        min-height: 290px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero img {
+        width: 180px;
+    }
+
+    .platforms img {
+        width: 100%;
+    }
+
+    .platforms h2 {
+        font-size: 25px;
+    }
+
+    .schedule {
+        min-height: 250px;
+    }
+
+    .schedule img {
+        width: 75%;
+    }
+
+    .publish {
+        text-align: center;
+    }
+
+    .publish img {
+        width: 100%;
+    }
+
+    .publish h2 {
+        font-size: 27px;
+    }
+
+    .grow {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .grow img {
+        width: 75%;
+    }
+
+    .grow h2 {
+        font-size: 30px;
+    }
+
+    .audience h2 {
+        font-size: 45px;
+    }
+
+    .audience img {
+        width: 65%;
+    }
+
+    .create h2,
+    .write h2 {
+        font-size: 32px;
+    }
+
+    .create img,
+    .write img {
+        width: 75%;
+    }
+}
